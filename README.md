@@ -71,7 +71,8 @@ curl -I https://yozi.win/does-not-exist    # 404
 
 - ZIP 里已经包含一份当前快照，即使不设置构建命令，页面也有数据。
 - 把 Build command 设为 `python3 scripts/fetch_github.py`，每次部署都会自动刷新。抓取失败时脚本会保留快照，并且始终以 0 退出，不会让部署失败。
-- 想定期刷新，可以在 Cloudflare Pages 里创建 Deploy Hook，再用定时任务（比如 GitHub Actions 的 cron）定期调用它。
+- **每天自动刷新**：`.github/workflows/refresh-github-data.yml` 每天运行一次这个脚本，把新数据提交到 `main`，Cloudflare Pages 随后自动部署。想马上刷新，在 GitHub 的 Actions 页面点 “Run workflow”。抓取失败时该次运行会显示为失败，网站保留上一次的数据。
+- 因为机器人每天会往 `main` 提交，本地改代码前先 `git pull`。
 - 数据只在构建时抓取。访客的浏览器不会请求 GitHub，CSP 也保持 `default-src 'none'`。
 
 ## 功能

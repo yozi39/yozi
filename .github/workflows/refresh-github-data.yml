@@ -1,0 +1,43 @@
+# Refreshes the GitHub numbers on the home page once a day. The commit makes
+# Cloudflare Pages deploy the site, so yozi.win follows without anyone running a script.
+name: Refresh GitHub data
+
+on:
+  schedule:
+    - cron: '23 2 * * *' # daily, 02:23 UTC (GitHub may start it a little late)
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-github-data
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch public GitHub data
+        shell: bash # turns on pipefail
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # API rate limit only; reads public data
+        run: |
+          python3 scripts/fetch_github.py | tee "$RUNNER_TEMP/out.txt"
+          # The script never fails on its own (so it cannot break a deploy). Fail here
+          # instead, so a broken refresh shows up as a red run rather than stale numbers.
+          grep -q '^GitHub data updated' "$RUNNER_TEMP/out.txt"
+
+      - name: Commit if anything changed
+        run: |
+          git add public
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh GitHub data"
+          git push
