@@ -41,3 +41,11 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Refresh GitHub data"
           git push
+
+      # Checked last, so a template problem never holds back the contribution graph.
+      - name: Check the template index was refreshed too
+        run: |
+          if ! grep -q '^templates.json:' "$RUNNER_TEMP/out.txt"; then
+            echo "::error::Templates were not refreshed. Was the folder in learning_log renamed? See FOLDER in scripts/fetch_templates.py."
+            exit 1
+          fi

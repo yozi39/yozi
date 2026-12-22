@@ -1,4 +1,4 @@
-"""Build public/data/templates.json from the `模板题整理/` folder of yozi39/learning_log.
+"""Build public/data/templates.json from the `template/` folder of yozi39/learning_log.
 
     python scripts/fetch_templates.py
 
@@ -15,7 +15,7 @@ import sys
 import urllib.parse
 import urllib.request
 
-USER, REPO, FOLDER = "yozi39", "learning_log", "模板题整理/"
+USER, REPO, FOLDER = "yozi39", "learning_log", "template/"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "public" / "data" / "templates.json"
 MAX_BYTES = 12_000  # skip anything unusually large
 

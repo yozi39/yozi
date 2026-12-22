@@ -1,5 +1,5 @@
 // Entry point (ES module, deferred by default).
-import { initTerminal } from './terminal.js?v=e4e05f5ea3';
+import { initTerminal } from './terminal.js?v=fe4c7305df';
 import { initPalette } from './palette.js?v=e63c10f9ee';
 import { reducedMotion, copySiteLink } from './util.js?v=9cd0ffa3e7';
 import { initI18n, t } from './i18n.js?v=0e73d8ad65';

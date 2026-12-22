@@ -71,7 +71,7 @@ curl -I https://yozi.win/does-not-exist    # 404
 
 - ZIP 里已经包含一份当前快照，即使不设置构建命令，页面也有数据。
 - 把 Build command 设为 `python3 scripts/fetch_github.py`，每次部署都会自动刷新。抓取失败时脚本会保留快照，并且始终以 0 退出，不会让部署失败。
-- **每天自动刷新**：`.github/workflows/refresh-github-data.yml` 每天运行一次这个脚本，把新数据提交到 `main`，Cloudflare Pages 随后自动部署。想马上刷新，在 GitHub 的 Actions 页面点 “Run workflow”。抓取失败时该次运行会显示为失败，网站保留上一次的数据。
+- **每天自动刷新**：`.github/workflows/refresh-github-data.yml` 每天运行一次这个脚本，把新数据提交到 `main`，Cloudflare Pages 随后自动部署。想马上刷新，在 GitHub 的 Actions 页面点 “Run workflow”。抓取失败时该次运行会显示为失败，网站保留上一次的数据。模板索引也会一起刷新；如果 `learning_log` 里的模板文件夹又改了名，运行会标红，改 `scripts/fetch_templates.py` 的 `FOLDER` 即可。
 - 因为机器人每天会往 `main` 提交，本地改代码前先 `git pull`。
 - 数据只在构建时抓取。访客的浏览器不会请求 GitHub，CSP 也保持 `default-src 'none'`。
 
@@ -79,7 +79,7 @@ curl -I https://yozi.win/does-not-exist    # 404
 
 - **终端**：`help` `whoami` `about` `ls [repos/]` `cat about.txt|goals.txt|links.txt` `repos` `cd <github|repos|cp|links>` `neofetch` `theme [light|dark|system]` `github` `history` `date` `echo` `menu` `clawd [on|off]` `code` `clear`。支持 Tab 补全、↑↓ 历史、Ctrl+L 清屏。所有命令都在本地匹配，不执行、不发送任何输入。
 - **命令面板**：Ctrl/⌘ + K 或 `/` 打开，可以跳转区块、打开精选仓库、切换主题、聚焦终端、复制链接。完整支持键盘操作。
-- **查模板 `tpl`**：在终端里搜索 `learning_log/模板题整理/` 里的 C++ 模板，中英文关键词都能搜（`tpl dijkstra`、`tpl 线段树`、`tpl knapsack`）。`tpl ls` 列出全部，`tpl <序号>` 打开搜索结果，可以一键复制，或跳到 GitHub。索引由 `scripts/fetch_templates.py` 生成到 `public/data/templates.json`，只收录这一个文件夹；运行 `fetch_github.py` 时也会顺带刷新。英文别名在脚本里的 `ALIASES`。
+- **查模板 `tpl`**：在终端里搜索 `learning_log/template/` 里的 C++ 模板，中英文关键词都能搜（`tpl dijkstra`、`tpl 线段树`、`tpl knapsack`）。`tpl ls` 列出全部，`tpl <序号>` 打开搜索结果，可以一键复制，或跳到 GitHub。索引由 `scripts/fetch_templates.py` 生成到 `public/data/templates.json`，只收录这一个文件夹；运行 `fetch_github.py` 时也会顺带刷新。英文别名在脚本里的 `ALIASES`。
 - **Yozi Code 入口**：我的 C++ 刷题工作台，单独部署在 `https://code.yozi.win`（独立仓库 `yozi-code`）。入口有四处：“算法之路”区块的主按钮“Open Yozi Code”，Links 卡片里的 `</>` 磁贴，命令面板，以及终端命令 `code`。`code` 会先播一段简短的启动动画再打开新标签页；如果浏览器拦截了弹窗，会在终端里留下链接。地址统一定义在 `assets/js/util.js` 的 `CODE_URL`。
 - **Yozi Clip 入口**：手机和电脑免登录互传代码的小工具，单独部署在 `https://clip.yozi.win`（独立私有仓库 `yozi-clip`）。入口有三处：Links 卡片里的剪贴板磁贴，命令面板，以及终端命令 `clip`。`clip` 会直接打开新标签页；如果浏览器拦截了弹窗，会在终端里留下链接。地址定义在 `assets/js/util.js` 的 `CLIP_URL`。
 - **Clawd**：屏幕底部会走来走去的像素小伙伴（`assets/js/clawd.js`）。点它会跳起来说话，可以拖起来扔，40 秒没人动它就睡觉。终端 `clawd off` / `clawd` 或命令面板可以收起和召回，选择保存在 `localStorage`。系统开启“减少动态效果”时它只待在原地。纯装饰，对读屏软件隐藏。

@@ -218,7 +218,7 @@ export function initTerminal({ openPalette, clawd } = {}) {
       const groups = new Map();
       items.forEach((i) => groups.set(i.group || t('general', '通用'), (groups.get(i.group || t('general', '通用')) || 0) + 1));
       return out([
-        span('t-hl', 'learning_log / 模板题整理'), t(` · ${items.length} templates\n`, ` · 共 ${items.length} 份模板\n`),
+        span('t-hl', 'learning_log / template'), t(` · ${items.length} templates\n`, ` · 共 ${items.length} 份模板\n`),
         [...groups].map(([g, n]) => `${g} ${n}`).join(' · '), '\n',
         span('t-dim', t('usage: tpl <keyword>  e.g. tpl dijkstra · tpl 线段树 · tpl knapsack\n       tpl ls   list all  ·  tpl <n>  open a result',
           '用法：tpl <关键词>  例如 tpl dijkstra · tpl 线段树 · tpl knapsack\n      tpl ls  列出全部  ·  tpl <序号>  打开搜索结果')),
